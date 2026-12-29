@@ -120,6 +120,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
-
+            
+            ghcr.io/meghana55508-svg/ticketrouter-fde:latest
+            ghcr.io/meghana55508-svg/ticketrouter-fde:${{ github.sha }}
+         
