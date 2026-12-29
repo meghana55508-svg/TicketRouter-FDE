@@ -27,6 +27,8 @@ def client(tmp_path, monkeypatch):
                 "model_version": "test-model-v1",
                 "inference_latency_ms": 5.0,
             }
+    monkeypatch.setattr("app.predictor.TicketPredictor", lambda *a, **k: MockPredictor())
+    monkeypatch.setattr("app.main.TicketPredictor", lambda *a, **k: MockPredictor(), raising=False)       
 
     with TestClient(app) as test_client:
         # Override the real predictor after FastAPI lifespan startup
